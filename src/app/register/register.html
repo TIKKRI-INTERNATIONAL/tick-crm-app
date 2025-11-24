@@ -1,0 +1,123 @@
+<div class="register-container">
+  <div class="container">
+    <div class="row justify-content-center align-items-center min-vh-100">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-5">
+        <div class="card shadow-lg border-0 rounded-4">
+          <div class="card-body p-5">
+            <!-- Logo/Header Section -->
+            <div class="text-center mb-4">
+              <div class="logo-circle mx-auto mb-3">
+                <i class="bi bi-person-plus-fill"></i>
+              </div>
+              <h2 class="fw-bold mb-2">Create Account</h2>
+              <p class="text-muted">Join us today!</p>
+            </div>
+
+            <!-- Registration Form -->
+            <form (ngSubmit)="onRegister()">
+              <!-- Error Message Display -->
+              <div *ngIf="errorMessage" class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                {{ errorMessage }}
+                <!-- <button type="button" class="btn-close"  aria-label="Close"></button> -->
+                <button type="button" class="btn-close" (click)="errorMessage = ''" aria-label="Close"></button>
+              </div>
+
+              <!-- Email Input -->
+              <div class="mb-3">
+                <label for="email" class="form-label fw-semibold">
+                  <i class="bi bi-envelope me-2"></i>Email Address
+                </label>
+                <div class="input-group input-group-lg">
+                  <input 
+                    type="email" 
+                    class="form-control" 
+                    id="email"
+                    [(ngModel)]="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required>
+                </div>
+              </div>
+
+              <!-- Password Input -->
+              <div class="mb-3">
+                <label for="password" class="form-label fw-semibold">
+                  <i class="bi bi-lock me-2"></i>Password
+                </label>
+                <div class="input-group input-group-lg">
+                  <input 
+                    type="password" 
+                    class="form-control" 
+                    id="password"
+                    [(ngModel)]="password"
+                    name="password"
+                    placeholder="Create a password"
+                    required>
+                </div>
+              </div>
+
+              <!-- Mobile Number Input with Country Code -->
+              <div class="mb-4">
+                <label for="phoneNumber" class="form-label fw-semibold">
+                  <i class="bi bi-phone me-2"></i>Mobile Number
+                </label>
+                <div class="input-group input-group-lg">
+                  <!-- Country Code Select -->
+                  <select 
+                    class="form-select country-select" 
+                    [(ngModel)]="selectedCountryCode"
+                    name="countryCode"
+                    style="max-width: 140px;">
+                    <option *ngFor="let country of countryCodes" [value]="country.code">
+                      {{country.flag}} {{country.code}}
+                    </option>
+                  </select>
+                  
+                  <!-- Phone Number Input -->
+                  <input 
+                    type="tel" 
+                    class="form-control" 
+                    id="phoneNumber"
+                    [(ngModel)]="phoneNumber"
+                    name="phoneNumber"
+                    placeholder="Enter mobile number"
+                    required
+                    pattern="[0-9]*"
+                    maxlength="15">
+                </div>
+              </div>
+
+              <!-- Register Button -->
+              <div class="d-grid mb-3">
+                <button 
+                  type="submit" 
+                  class="btn btn-primary btn-lg rounded-pill"
+                  [disabled]="!phoneNumber || !email || !password">
+                  <i class="bi bi-check-circle me-2"></i>
+                  Register
+                </button>
+              </div>
+
+              <!-- Divider -->
+              <div class="divider my-4">
+                <span>OR</span>
+              </div>
+
+              <!-- Login Button -->
+              <div class="d-grid">
+                <button 
+                  type="button" 
+                  class="btn btn-outline-primary btn-lg rounded-pill"
+                  (click)="goToLogin()">
+                  <i class="bi bi-box-arrow-in-right me-2"></i>
+                  Already have an account? Login
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

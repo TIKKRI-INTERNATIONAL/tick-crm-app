@@ -1,0 +1,91 @@
+<div class="container-fluid h-100">
+  <div class="row h-100">
+    <!-- Sidebar -->
+    <div class="col-lg-4 col-md-5 col-sm-12 sidebar-container">
+      <div class="sidebar-header d-flex align-items-center justify-content-between p-3">
+        <img src="https://i.pravatar.cc/150?img=10" alt="My Avatar" class="avatar rounded-circle">
+        <div class="d-flex gap-3">
+          <button class="btn btn-icon"><i class="bi bi-people-fill"></i></button>
+          <button class="btn btn-icon"><i class="bi bi-circle-half"></i></button>
+          <button class="btn btn-icon"><i class="bi bi-chat-left-text-fill"></i></button>
+          <div class="dropdown">
+            <button class="btn btn-icon" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="bi bi-three-dots-vertical"></i>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenuButton">
+              <li><a class="dropdown-item" href="#">New group</a></li>
+              <li><a class="dropdown-item" href="#">Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="#" (click)="logout()">Logout</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="p-3">
+        <div class="input-group">
+          <span class="input-group-text search-icon"><i class="bi bi-search"></i></span>
+          <input type="text" class="form-control search-bar" placeholder="Search or start new chat">
+        </div>
+      </div>
+      <div class="user-list">
+        <div *ngFor="let user of users" class="user-item d-flex align-items-center p-3" 
+             [class.active]="selectedUser?.id === user.id" (click)="selectUser(user)">
+          <img [src]="user.avatar" alt="{{user.name}}" class="avatar rounded-circle me-3">
+          <div class="flex-grow-1">
+            <div class="d-flex justify-content-between">
+              <h6 class="mb-0">{{user.name}}</h6>
+              <small class="text-muted">{{user.timestamp}}</small>
+            </div>
+            <div class="d-flex justify-content-between">
+              <small class="text-muted text-truncate">{{user.lastMessage}}</small>
+              <span *ngIf="user.unread > 0" class="badge bg-success rounded-pill">{{user.unread}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Area -->
+    <div class="col-lg-8 col-md-7 col-sm-12 chat-area-container">
+      <div *ngIf="selectedUser" class="chat-area">
+        <div class="chat-header d-flex align-items-center justify-content-between p-3">
+          <div class="d-flex align-items-center">
+            <button class="btn btn-icon me-2 d-md-none" (click)="showUserListOnMobile()"><i class="bi bi-arrow-left"></i></button>
+            <img [src]="selectedUser.avatar" alt="{{selectedUser.name}}" class="avatar rounded-circle me-3">
+            <div>
+              <h6 class="mb-0">{{selectedUser.name}}</h6>
+              <small class="text-muted">Online</small>
+            </div>
+          </div>
+          <div class="d-flex gap-3">
+            <button class="btn btn-icon"><i class="bi bi-camera-video-fill"></i></button>
+            <button class="btn btn-icon"><i class="bi bi-telephone-fill"></i></button>
+            <button class="btn btn-icon"><i class="bi bi-three-dots-vertical"></i></button>
+          </div>
+        </div>
+        <div class="chat-body p-4">
+          <div *ngFor="let message of messages" class="d-flex mb-3" 
+               [ngClass]="{'justify-content-end': message.sender === 'me'}">
+            <div class="message p-3 rounded-3" [ngClass]="{'my-message': message.sender === 'me', 'their-message': message.sender !== 'me'}">
+              <div>{{message.text}}</div>
+              <small class="message-time text-muted">{{message.time}}</small>
+            </div>
+          </div>
+        </div>
+        <div class="chat-footer p-3 d-flex align-items-center">
+          <button class="btn btn-icon"><i class="bi bi-emoji-smile"></i></button>
+          <button class="btn btn-icon"><i class="bi bi-paperclip"></i></button>
+          <input type="text" class="form-control message-input mx-2" placeholder="Type a message"
+                 [(ngModel)]="newMessage" (keyup.enter)="sendMessage()">
+          <button class="btn btn-icon send-btn" (click)="sendMessage()"><i class="bi bi-send-fill"></i></button>
+        </div>
+      </div>
+      <div *ngIf="!selectedUser" class="d-flex align-items-center justify-content-center h-100">
+          <div class="text-center">
+              <i class="bi bi-whatsapp" style="font-size: 5rem; color: #ddd;"></i>
+              <h4 class="mt-3 text-muted">Select a chat to start messaging</h4>
+          </div>
+      </div>
+    </div>
+  </div>
+</div>

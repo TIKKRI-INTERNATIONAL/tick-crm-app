@@ -1,0 +1,152 @@
+body, html {
+  height: 100%;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: #f0f2f5;
+}
+
+.chat-container {
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+.sidebar {
+  background-color: #fff;
+  border-right: 1px solid #dee2e6;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  background-color: #f0f2f5;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+}
+
+.btn-icon {
+  color: #54656f;
+  font-size: 1.2rem;
+  background: none;
+  border: none;
+}
+
+.btn-icon:hover {
+  color: #3b4a54;
+}
+
+.search-bar {
+  border-radius: 20px !important;
+  background-color: #f0f2f5;
+  border: none;
+}
+
+.search-icon {
+  background-color: #f0f2f5;
+  border: none;
+  border-radius: 20px 0 0 20px !important;
+}
+
+.user-list {
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.user-item {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.user-item:hover {
+  background-color: #f5f5f5;
+}
+
+.user-item.active {
+  background-color: #e9ecef;
+}
+
+.chat-area {
+  display: flex;
+  flex-direction: column;
+  background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png');
+  background-size: contain;
+}
+
+.chat-header {
+  background-color: #f0f2f5;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.chat-body {
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.message {
+  max-width: 70%;
+  word-wrap: break-word;
+}
+
+.my-message {
+  background-color: #dcf8c6;
+  margin-left: auto;
+}
+
+.their-message {
+  background-color: #fff;
+}
+
+.message-time {
+  font-size: 0.75rem;
+  float: right;
+  margin-left: 10px;
+  margin-top: 5px;
+}
+
+.chat-footer {
+  background-color: #f0f2f5;
+}
+
+.message-input {
+  border-radius: 20px !important;
+  border: none;
+}
+
+.send-btn {
+  background-color: #128c7e;
+  color: #fff;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.send-btn:hover {
+  background-color: #075e54;
+  color: #fff;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
